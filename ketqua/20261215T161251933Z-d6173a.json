@@ -1,0 +1,94 @@
+{
+  "id": "20261215T161251933Z-d6173a",
+  "studentName": "Kiểm tra hệ thống",
+  "score": 3,
+  "scoreScale": 10,
+  "correctCount": 3,
+  "totalQuestions": 10,
+  "submittedAt": "2026-12-15T16:12:51.933Z",
+  "submittedAtVietnam": "15/12/2026 23:12:51",
+  "quizTitle": "Ôn tập Toán lớp 3 - Cuối học kì 1",
+  "quizId": "175c4d909406c9c0294343736fc661321b25d1496ed55487e7dd230b303a7453",
+  "answers": [
+    {
+      "number": 1,
+      "question": "Số liền sau của số 4 895 là số nào?",
+      "selected": "A",
+      "selectedText": "4 896",
+      "correctAnswer": "A",
+      "isCorrect": true
+    },
+    {
+      "number": 2,
+      "question": "Trong số 6 372, chữ số 3 thuộc hàng nào?",
+      "selected": "A",
+      "selectedText": "Hàng chục",
+      "correctAnswer": "B",
+      "isCorrect": false
+    },
+    {
+      "number": 3,
+      "question": "Điền dấu thích hợp vào chỗ chấm: 5 908 ... 5 980",
+      "selected": "A",
+      "selectedText": ">",
+      "correctAnswer": "B",
+      "isCorrect": false
+    },
+    {
+      "number": 4,
+      "question": "Kết quả của phép tính 236 + 547 là:",
+      "selected": "A",
+      "selectedText": "783",
+      "correctAnswer": "A",
+      "isCorrect": true
+    },
+    {
+      "number": 5,
+      "question": "Kết quả của phép tính 84 : 4 là:",
+      "selected": "A",
+      "selectedText": "21",
+      "correctAnswer": "A",
+      "isCorrect": true
+    },
+    {
+      "number": 6,
+      "question": "Giá trị của biểu thức 7 × (15 − 8) là:",
+      "selected": "A",
+      "selectedText": "21",
+      "correctAnswer": "C",
+      "isCorrect": false
+    },
+    {
+      "number": 7,
+      "question": "Một hình vuông có cạnh dài 6 cm. Chu vi của hình vuông đó là:",
+      "selected": "A",
+      "selectedText": "12 cm",
+      "correctAnswer": "C",
+      "isCorrect": false
+    },
+    {
+      "number": 8,
+      "question": "3 m 5 cm = ... cm. Số thích hợp điền vào chỗ chấm là:",
+      "selected": "A",
+      "selectedText": "35",
+      "correctAnswer": "B",
+      "isCorrect": false
+    },
+    {
+      "number": 9,
+      "question": "Một buổi học bắt đầu lúc 8 giờ và kết thúc lúc 10 giờ 30 phút. Buổi học đó kéo dài bao lâu?",
+      "selected": "A",
+      "selectedText": "1 giờ 30 phút",
+      "correctAnswer": "C",
+      "isCorrect": false
+    },
+    {
+      "number": 10,
+      "question": "Buổi sáng cửa hàng bán được 18 kg gạo. Buổi chiều bán được số gạo gấp 3 lần buổi sáng. Hỏi cả hai buổi cửa hàng bán được bao nhiêu ki-lô-gam gạo?",
+      "selected": "A",
+      "selectedText": "54 kg",
+      "correctAnswer": "C",
+      "isCorrect": false
+    }
+  ]
+}
