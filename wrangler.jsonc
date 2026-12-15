@@ -11,8 +11,8 @@
   "vars": {
     // Điền tài khoản GitHub và tên repo chứa KiemTra.txt + kết quả (repo Public hoặc Private đều được).
     // Lưu ý: repo Public thì ai cũng xem được KiemTra.txt (có đáp án) và ketqua/ trên GitHub.
-    "GITHUB_OWNER": "your-github-username",
-    "GITHUB_REPO": "your-private-repo",
+    "GITHUB_OWNER": "Hochoi-sudo",
+    "GITHUB_REPO": "De1",
     "GITHUB_BRANCH": "main",
     "QUIZ_PATH": "KiemTra.txt",
     "RESULTS_DIR": "ketqua"
