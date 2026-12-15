@@ -1,0 +1,21 @@
+# Sao chép file này thành .dev.vars để chạy thử ở máy (chỉ dùng khi `npm run dev`).
+# KHÔNG commit file .dev.vars lên GitHub.
+#
+# --- Chạy thử với mock GitHub (npm run mock:github) ---
+# Giữ nguyên các giá trị demo bên dưới, không cần sửa gì.
+GITHUB_TOKEN=demo-token
+GITHUB_OWNER=co-giao
+GITHUB_REPO=de-toan-3
+GITHUB_BRANCH=main
+QUIZ_PATH=KiemTra.txt
+RESULTS_DIR=ketqua
+GITHUB_API_BASE=http://127.0.0.1:8788
+
+# --- Chạy thử trực tiếp với GitHub thật ---
+# Xóa dòng GITHUB_API_BASE ở trên, rồi thay token + owner + repo thật:
+# GITHUB_TOKEN=github_pat_...
+# GITHUB_OWNER=ten-tai-khoan-cua-ban
+# GITHUB_REPO=ten-repo-rieng-tu
+#
+# Bật CORS nếu giao diện được host ở tên miền khác Worker (ví dụ GitHub Pages):
+# ALLOWED_ORIGINS=https://ten-tai-khoan.github.io

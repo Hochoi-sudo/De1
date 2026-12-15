@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bài kiểm tra trắc nghiệm trực tuyến dành cho học sinh.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Kiểm tra trực tuyến</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-decor page-decor-one" aria-hidden="true"></div>
+  <div class="page-decor page-decor-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Trang làm bài kiểm tra">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.2 4.2L19 7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Kiểm tra trực tuyến</span>
+      </a>
+      <span class="header-badge">Lưu kết quả tự động</span>
+    </header>
+
+    <main id="main-content" class="main">
+      <section id="screen-loading" class="card state-card" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <h1 class="state-title">Đang tải đề kiểm tra</h1>
+        <p class="state-text">Vui lòng chờ trong giây lát...</p>
+      </section>
+
+      <section id="screen-error" class="card state-card" role="alert" hidden>
+        <span class="state-icon state-icon-error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7.5v5.5"></path>
+            <path d="M12 16.5h.01"></path>
+          </svg>
+        </span>
+        <h1 class="state-title">Chưa tải được đề</h1>
+        <p id="load-error-message" class="state-text"></p>
+        <button id="btn-retry-load" type="button" class="btn btn-primary">Thử lại</button>
+      </section>
+
+      <section id="screen-start" class="card start-card" aria-labelledby="quiz-title" hidden>
+        <div class="start-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="8" width="28" height="34" rx="5"></rect>
+            <path d="M18 8.5V6.8A2.8 2.8 0 0 1 20.8 4h6.4A2.8 2.8 0 0 1 30 6.8v1.7"></path>
+            <path d="M17 23l4.4 4.4L31 18"></path>
+            <path d="M17 34h14"></path>
+          </svg>
+        </div>
+        <p class="eyebrow">Sẵn sàng làm bài</p>
+        <h1 id="quiz-title" class="start-title"></h1>
+        <div class="meta-chips">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10"></path>
+            </svg>
+            <span id="meta-questions"></span>
+          </span>
+          <span class="chip">3 lựa chọn mỗi câu</span>
+          <span class="chip">Chọn 1 đáp án đúng nhất</span>
+        </div>
+
+        <div class="instructions">
+          <h2 class="section-label">Hướng dẫn làm bài</h2>
+          <ul class="instruction-list">
+            <li><span class="li-number">1</span><span>Nhập đầy đủ họ và tên của em vào ô bên dưới.</span></li>
+            <li><span class="li-number">2</span><span>Mỗi câu có 3 lựa chọn A, B, C. Em chọn một đáp án đúng nhất.</span></li>
+            <li><span class="li-number">3</span><span>Em có thể chuyển qua lại giữa các câu để kiểm tra lại bài.</span></li>
+            <li><span class="li-number">4</span><span>Khi đã chắc chắn, bấm <strong>Nộp bài</strong>. Bài làm được lưu ngay sau khi nộp.</span></li>
+          </ul>
+        </div>
+
+        <form id="start-form" class="start-form" novalidate>
+          <label for="student-name" class="field-label">Họ và tên học sinh <span class="required" aria-hidden="true">*</span></label>
+          <input
+            id="student-name"
+            name="studentName"
+            class="text-input"
+            type="text"
+            maxlength="80"
+            autocomplete="name"
+            autocapitalize="words"
+            spellcheck="false"
+            placeholder="Ví dụ: Nguyễn Minh Anh"
+            required
+            aria-describedby="name-hint name-error"
+          >
+          <p id="name-hint" class="field-hint">Ghi đúng họ và tên để giáo viên ghi nhận kết quả.</p>
+          <p id="name-error" class="field-error" role="alert" hidden></p>
+          <button id="btn-start" type="submit" class="btn btn-primary btn-large btn-block">
+            Bắt đầu làm bài
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="screen-quiz" class="screen-quiz" aria-label="Bài kiểm tra" hidden>
+        <div class="quiz-topbar card">
+          <div class="student-block">
+            <span class="student-label">Học sinh</span>
+            <strong id="quiz-student-name" class="student-name"></strong>
+          </div>
+          <div class="progress-block">
+            <div class="progress-labels">
+              <span id="progress-text">Đã trả lời 0/0 câu</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div id="progress-track" class="progress-track" role="progressbar" aria-label="Tiến độ trả lời" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="progress-fill" class="progress-fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <aside class="card nav-card" aria-label="Danh sách câu hỏi">
+            <h2 class="nav-title">Danh sách câu</h2>
+            <div id="question-nav" class="question-nav"></div>
+            <p class="nav-legend">
+              <span class="legend-item"><span class="legend-dot dot-answered"></span>Đã làm</span>
+              <span class="legend-item"><span class="legend-dot dot-current"></span>Đang xem</span>
+              <span class="legend-item"><span class="legend-dot dot-empty"></span>Chưa làm</span>
+            </p>
+          </aside>
+
+          <div class="quiz-main">
+            <article id="question-card" class="card question-card">
+              <div class="question-head">
+                <span id="question-position" class="question-chip"></span>
+                <span id="question-status" class="status-pill"></span>
+              </div>
+              <h2 id="question-text" class="question-text" tabindex="-1"></h2>
+              <div id="question-options" class="options" role="radiogroup" aria-labelledby="question-text"></div>
+              <div class="question-actions">
+                <button id="btn-prev" type="button" class="btn btn-ghost">
+                  <span aria-hidden="true">&larr;</span> Câu trước
+                </button>
+                <button id="btn-next" type="button" class="btn btn-secondary">
+                  Câu tiếp theo <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <div id="submit-alert" class="alert" role="alert" hidden>
+              <span id="submit-alert-text"></span>
+              <button id="btn-reload-quiz" type="button" class="btn btn-small btn-secondary" hidden>Tải lại đề</button>
+            </div>
+
+            <div class="card submit-bar">
+              <div class="submit-info">
+                <strong id="submit-count">0/0 câu đã trả lời</strong>
+                <span id="submit-hint">Hãy trả lời hết các câu trước khi nộp bài.</span>
+              </div>
+              <button id="btn-submit" type="button" class="btn btn-primary btn-large">Nộp bài</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-success" class="card success-card" aria-labelledby="success-title" hidden>
+        <span class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.2 4.2L19 7"></path>
+          </svg>
+        </span>
+        <p class="eyebrow">Hoàn tất</p>
+        <h1 id="success-title" class="success-title" tabindex="-1">Đã nộp bài thành công!</h1>
+        <p class="success-sub">Cảm ơn <strong id="success-name"></strong>. Bài làm của em đã được ghi nhận và lưu lại.</p>
+
+        <div class="score-panel">
+          <div id="score-ring" class="score-ring" aria-hidden="true">
+            <div class="score-ring-inner">
+              <span id="success-score" class="score-value">0</span>
+              <span class="score-max">/10</span>
+            </div>
+          </div>
+          <div class="score-details">
+            <div class="stat">
+              <span class="stat-label">Số câu đúng</span>
+              <strong id="success-correct" class="stat-value"></strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Thời gian nộp</span>
+              <strong id="success-time" class="stat-value stat-time"></strong>
+            </div>
+          </div>
+        </div>
+
+        <p class="success-note">
+          Đáp án và giải thích không hiển thị sau khi nộp bài. Nếu cần hỗ trợ, em hãy liên hệ giáo viên.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Bài kiểm tra trực tuyến</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>Kết quả được lưu trữ bảo mật</span>
+    </footer>
+  </div>
+
+  <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-summary">
+    <form method="dialog" class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 16H3L12 3z"></path>
+          <path d="M12 9.5v4"></path>
+          <path d="M12 16.5h.01"></path>
+        </svg>
+      </div>
+      <h2 id="confirm-title" class="modal-title">Nộp bài ngay?</h2>
+      <p id="confirm-summary" class="modal-text"></p>
+      <p class="modal-note">Sau khi nộp, em sẽ không thể sửa câu trả lời trong lượt làm này.</p>
+      <div class="modal-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Kiểm tra lại</button>
+        <button type="submit" value="confirm" class="btn btn-primary">Nộp bài</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Trình duyệt cần bật JavaScript để hiển thị và làm bài kiểm tra.</div>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

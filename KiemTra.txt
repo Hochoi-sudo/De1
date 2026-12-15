@@ -1,0 +1,89 @@
+# ============================================================
+# KiemTra.txt - Đề ôn tập Toán lớp 3, cuối học kì 1 (bản mẫu mô phỏng)
+# ============================================================
+# QUY ƯỚC SOẠN ĐỀ (để web đọc dữ liệu dễ dàng):
+# - Dòng bắt đầu bằng dấu # là ghi chú, web bỏ qua.
+# - TIEU DE: tên bài kiểm tra (không bắt buộc).
+# - TIEU DE (nếu có) phải đặt trước câu hỏi đầu tiên.
+# - Mỗi câu bắt đầu bằng: CAU <số>: <nội dung câu hỏi>
+# - Mỗi câu có đúng 3 lựa chọn, mỗi lựa chọn bắt đầu bằng: A. , B. , C.
+# - Đáp án đúng ghi: DAP AN: A (hoặc B, C) - chỉ ghi 1 chữ cái.
+# - Giải thích (không bắt buộc): GIAI THICH: <nội dung>
+# - Mỗi ý nằm trên một dòng; không đánh số thứ tự trước A., B., C.
+# - Muốn thêm/bớt câu: thêm/xóa cả khối CAU ... đến GIAI THICH (nếu có).
+#   Web tự đếm số khối CAU và hiển thị theo thứ tự trong file (không cần đánh lại số).
+# - Không sửa KiemTra.txt khi học sinh đang làm bài (đề sẽ đổi mã và yêu cầu tải lại).
+# - Lưu file với mã hóa UTF-8 để không lỗi tiếng Việt.
+# ============================================================
+
+TIEU DE: Ôn tập Toán lớp 3 - Cuối học kì 1
+
+CAU 1: Số liền sau của số 4 895 là số nào?
+A. 4 896
+B. 4 895
+C. 4 897
+DAP AN: A
+GIAI THICH: Số liền sau lớn hơn số đã cho 1 đơn vị: 4 895 + 1 = 4 896.
+
+CAU 2: Trong số 6 372, chữ số 3 thuộc hàng nào?
+A. Hàng chục
+B. Hàng trăm
+C. Hàng nghìn
+DAP AN: B
+GIAI THICH: Số 6 372 gồm 6 nghìn, 3 trăm, 7 chục, 2 đơn vị. Vậy chữ số 3 thuộc hàng trăm.
+
+CAU 3: Điền dấu thích hợp vào chỗ chấm: 5 908 ... 5 980
+A. >
+B. <
+C. =
+DAP AN: B
+GIAI THICH: Hai số đều có 5 nghìn và 9 trăm; 0 chục bé hơn 8 chục nên 5 908 < 5 980.
+
+CAU 4: Kết quả của phép tính 236 + 547 là:
+A. 783
+B. 773
+C. 793
+DAP AN: A
+GIAI THICH: 236 + 547 = 783. (6 + 7 = 13 viết 3 nhớ 1; 3 + 4 + 1 = 8; 2 + 5 = 7).
+
+CAU 5: Kết quả của phép tính 84 : 4 là:
+A. 21
+B. 22
+C. 24
+DAP AN: A
+GIAI THICH: 84 : 4 = 21 (vì 21 × 4 = 84).
+
+CAU 6: Giá trị của biểu thức 7 × (15 − 8) là:
+A. 21
+B. 56
+C. 49
+DAP AN: C
+GIAI THICH: Tính trong ngoặc trước: 15 − 8 = 7; sau đó 7 × 7 = 49.
+
+CAU 7: Một hình vuông có cạnh dài 6 cm. Chu vi của hình vuông đó là:
+A. 12 cm
+B. 36 cm
+C. 24 cm
+DAP AN: C
+GIAI THICH: Chu vi hình vuông bằng độ dài một cạnh nhân với 4: 6 × 4 = 24 (cm).
+
+CAU 8: 3 m 5 cm = ... cm. Số thích hợp điền vào chỗ chấm là:
+A. 35
+B. 305
+C. 350
+DAP AN: B
+GIAI THICH: 3 m = 300 cm; 300 cm + 5 cm = 305 cm.
+
+CAU 9: Một buổi học bắt đầu lúc 8 giờ và kết thúc lúc 10 giờ 30 phút. Buổi học đó kéo dài bao lâu?
+A. 1 giờ 30 phút
+B. 2 giờ
+C. 2 giờ 30 phút
+DAP AN: C
+GIAI THICH: Từ 8 giờ đến 10 giờ là 2 giờ, thêm 30 phút nữa thành 2 giờ 30 phút.
+
+CAU 10: Buổi sáng cửa hàng bán được 18 kg gạo. Buổi chiều bán được số gạo gấp 3 lần buổi sáng. Hỏi cả hai buổi cửa hàng bán được bao nhiêu ki-lô-gam gạo?
+A. 54 kg
+B. 21 kg
+C. 72 kg
+DAP AN: C
+GIAI THICH: Buổi chiều bán được: 18 × 3 = 54 (kg). Cả hai buổi bán được: 18 + 54 = 72 (kg).

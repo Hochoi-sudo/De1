@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kiemtra-lop3",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Điền tài khoản GitHub và tên repo chứa KiemTra.txt + kết quả (repo Public hoặc Private đều được).
+    // Lưu ý: repo Public thì ai cũng xem được KiemTra.txt (có đáp án) và ketqua/ trên GitHub.
+    "GITHUB_OWNER": "your-github-username",
+    "GITHUB_REPO": "your-private-repo",
+    "GITHUB_BRANCH": "main",
+    "QUIZ_PATH": "KiemTra.txt",
+    "RESULTS_DIR": "ketqua"
+    // Không đặt GITHUB_TOKEN ở đây. Dùng: npx wrangler secret put GITHUB_TOKEN
+    // Nếu host giao diện ở tên miền khác (ví dụ GitHub Pages), thêm:
+    // "ALLOWED_ORIGINS": "https://ten-tai-khoan.github.io"
+  }
+}
